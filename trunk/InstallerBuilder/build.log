@@ -1,0 +1,827 @@
+10.0.405
+  Определение проектов для восстановления...
+  Восстановлен C:\Users\Admin\Desktop\mini-project\src\InstallerBuilder.App\InstallerBuilder.App.csproj (за 63 мс).
+  Восстановлен C:\Users\Admin\Desktop\mini-project\src\InstallerBuilder.SetupStub\InstallerBuilder.SetupStub.csproj (за 63 мс).
+  Восстановлен C:\Users\Admin\Desktop\mini-project\src\InstallerBuilder.Package\InstallerBuilder.Package.csproj (за 55 мс).
+  InstallerBuilder.Package -> C:\Users\Admin\Desktop\mini-project\artifacts\submission-work-de1e621b474d4fd1a85d8df8a36d54bc\build\bin\InstallerBuilder.Package\release\InstallerBuilder.Package.dll
+  InstallerBuilder.SetupStub -> C:\Users\Admin\Desktop\mini-project\artifacts\submission-work-de1e621b474d4fd1a85d8df8a36d54bc\build\bin\InstallerBuilder.SetupStub\release\InstallerBuilder.SetupStub.dll
+  InstallerBuilder.App -> C:\Users\Admin\Desktop\mini-project\artifacts\submission-work-de1e621b474d4fd1a85d8df8a36d54bc\build\bin\InstallerBuilder.App\release\InstallerBuilder.App.dll
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:01.68
+PASS: All sections round-trip
+PASS: Invalid project rejected
+PASS: Invalid project rejected
+PASS: Invalid project rejected
+PASS: Invalid project rejected
+PASS: Invalid project rejected
+PASS: Invalid project rejected
+PASS: Locked destination rejected
+PASS: Failed save preserves original
+PASS: Temporary files cleaned
+PASS: New session clean
+PASS: Metadata marks dirty
+PASS: Cancel preserves work and blocks close
+PASS: Cancelled Save As blocks discard
+PASS: Save clears dirty flag
+PASS: Open restores saved values
+PASS: Opening same file after saving uses fresh contents
+PASS: Nested changes detected before destructive actions
+PASS: Failed open preserves session
+PASS: Failed Save As preserves path and changes
+PASS: Cancelled Save As preserves path
+PASS: New resets full project
+PASS: Default installation needs no main file or icon
+PASS: Environment path preserved with local preview
+PASS: Invalid installation path reported
+PASS: Invalid installation path reported
+PASS: Invalid installation path reported
+PASS: Invalid installation path reported
+PASS: Invalid installation path reported
+PASS: Shortcut requires main file
+PASS: Content-only project allowed
+PASS: Cancelled file picker does not change source
+PASS: Picker stores main file relative to source
+PASS: Parent traversal rejected
+PASS: Absolute main file rejected
+PASS: Missing main file reported
+PASS: Sibling sharing source name prefix is outside source
+PASS: Outside selection preserves existing file
+PASS: Non-ICO extension reported
+PASS: Missing icon reported
+PASS: Icon picker sets ICO path
+PASS: Cancelled icon selection preserves path
+PASS: Complete installation settings valid
+PASS: Installation changes saved
+PASS: All installation settings restored from JSON
+PASS: Checkbox change marks dirty
+PASS: Reverting checkbox restores clean state
+PASS: New project resets installation editor
+PASS: Open refreshes installation editor and validation
+PASS: Optional images allowed
+PASS: PNG decoded for preview
+PASS: Preview releases image file handle
+PASS: Corrupt image reported without crash
+PASS: Missing preview image reported
+PASS: Unsupported preview format reported
+PASS: Dark theme updates preview and marks dirty
+PASS: Light theme updates preview
+PASS: Light accent uses dark label
+PASS: Dark accent uses light label
+PASS: Invalid color uses safe preview fallback
+PASS: Preset writes model color
+PASS: Welcome text updates preview
+PASS: Product metadata updates preview
+PASS: Banner picker updates welcome preview
+PASS: Intermediate page uses header logo
+PASS: Cancelled image selection preserves path
+PASS: Clear removes optional logo
+PASS: Empty license preview explains skipped step
+PASS: UTF8 BOM license imported as text
+PASS: Failed text import preserves license
+PASS: Invalid text encoding reported without data loss
+PASS: Cancelled text import preserves license
+PASS: Appearance session saved
+PASS: Preview page selection does not modify project
+PASS: Clearing banner marks dirty
+PASS: Open restores all appearance settings and decoded images
+PASS: New resets appearance editor
+PASS: System theme resolves to dark when requested
+PASS: System theme refresh follows light setting
+PASS: Unknown theme remains editable with fallback
+PASS: Minimal complete project passes preflight
+PASS: Preflight explains missing source and components
+PASS: Preflight catches metadata, traversal and action references
+PASS: Duplicate component IDs rejected
+PASS: Optional shortcut owner produces warning
+PASS: Component can include source root using dot
+PASS: Preflight honors cancellation
+PASS: Valid report does not enable absent engine
+PASS: Unavailable engine cannot report fake success
+PASS: Editing invalidates preflight report
+PASS: Log exported as displayed
+PASS: Connected engine enabled after successful preflight
+PASS: Engine result requires actual output file
+PASS: Engine receives detached project snapshot
+PASS: Build output inside source rejected
+PASS: Cancelled output selection does not invoke engine
+PASS: Missing engine output fails without success status
+PASS: Engine exception logged and controls released
+PASS: Preflight errors block engine invocation
+PASS: Active operation locks editing and file commands
+PASS: Active build blocks registry file import
+PASS: Active build blocks environment editor commands
+PASS: Active build blocks integration editor commands
+PASS: Close during operation requests cancellation and keeps window open
+PASS: Cancellation releases editing and progress
+PASS: Saving unchanged configuration preserves validation
+PASS: Build rechecks external file changes
+PASS: Source tree accepts all file extensions and sorts folders first
+PASS: Nested tree entries use source-relative paths
+PASS: Source tree reports invalid and missing folders without throwing
+PASS: Component overlap respects directory boundaries
+PASS: Cancelled component folder selection preserves session
+PASS: Component source updates installation form and dirty state
+PASS: Component source root loads one directory level
+PASS: Expanding a folder loads its nested entries
+PASS: Required component remains selected by default
+PASS: File assignment updates editor and JSON model
+PASS: Duplicate assignment is rejected
+PASS: Optional folder component has independent defaults and stable unique ID
+PASS: Nested path cannot leak into another component
+PASS: Assigning root cannot swallow existing optional folders
+PASS: Imported overlapping folder assignments block preflight
+PASS: Preflight detects equivalent paths with case and dot segments
+PASS: Separate required core and optional Docs pass preflight
+PASS: Tree refresh and component selection do not modify saved project
+PASS: Removing assignment preserves source content and marks dirty
+PASS: Opening session restores component editor, defaults, paths and IDs
+PASS: Component deletion preserves referenced system actions
+PASS: Deleting component removes configuration only
+PASS: Deleting final component clears selection and disables assignment
+PASS: File removed after scan cannot be assigned
+PASS: Source change discards stale tree results and selection
+PASS: Tree reload uses source changed from installation form
+PASS: New project resets component editor and source tree
+PASS: Inventory scans nested arbitrary files with exact byte sizes
+PASS: Inventory finds unassigned files without confusing folder prefixes
+PASS: Optional component disabled by default still owns its files
+PASS: Inventory never modifies project settings
+PASS: Source root assignment covers every nested file
+PASS: Inventory normalizes case and dot segments in assignments
+PASS: Overlapping assignments do not inflate physical file inventory
+PASS: Missing and outside assignments cannot produce a complete inventory
+PASS: Missing source produces an incomplete inventory instead of an empty success
+PASS: Inventory scanner honors cancellation
+PASS: Unassigned source files produce a nonblocking build warning
+PASS: Complete source coverage produces no unassigned warning
+PASS: Inventory view shows only unassigned files with totals
+PASS: Inventory filter can show all files and owners
+PASS: Repeated inventory scan detects source files added outside the app
+PASS: Edited configuration clears stale inventory results
+PASS: Active inventory disables duplicate scan and offers cancellation
+PASS: Inventory discards late results after configuration changes
+PASS: User cancellation cannot display a late inventory success
+PASS: Inventory failure releases controls and reports the error
+PASS: Inventory and filters stay outside saved JSON settings
+PASS: Component editing invalidates package inventory
+PASS: Refreshing source tree invalidates earlier inventory
+PASS: Source changes from installation form invalidate package inventory
+PASS: Actual components XAML opens editor tab with inventory tab available
+PASS: Actual inventory XAML binds and enables report export after scan
+PASS: Inventory tab binds correct view model and uses a read-only grid
+PASS: Inventory grid renders unassigned filter from actual XAML binding
+PASS: Inventory grid updates filter and retains space at compact window size
+PASS: Actual export button disables when inventory becomes stale
+PASS: Actual compare button binds verifier and stays disabled without complete hashes
+PASS: Actual hash checkbox updates inventory options and invalidates baseline
+PASS: Components and inventory XAML have no binding errors during layout
+PASS: Missing recent history leaves a new session empty without creating state files
+PASS: Recent history normalizes duplicates and ignores relative paths
+PASS: Recent history retains at most ten paths in order
+PASS: Locked recent history reports a write failure
+PASS: Failed recent history write preserves previous contents and cleans temporary files
+PASS: Corrupt history does not prevent starting a clean project
+PASS: Startup loads recent menu without automatically opening a project
+PASS: Recent menu escapes underscore mnemonics and preserves full path for tooltip
+PASS: Recent menu opens the selected project and moves it to the front
+PASS: Successful recent open persists newest-first history
+PASS: Cancelled recent open preserves unsaved work and history order
+PASS: Recent open honors save-before-switch and restores target project
+PASS: Cancelled and failed Save As do not add recent paths
+PASS: Successful Save As adds destination to recent history without dirtying session
+PASS: Repeated save keeps only one recent entry
+PASS: A new application session restores recent projects from disk
+PASS: Clearing recent history preserves projects and clean session state
+PASS: Unavailable recent path shows error and preserves work and history entry
+PASS: History storage failure does not turn successful project save into failure
+PASS: Failed history clearing preserves the visible list
+PASS: Build operation disables recent open and history clearing
+PASS: Recent menu becomes available after operation cancellation
+PASS: Inventory export records product metadata, source and scan time with explicit timezone
+PASS: Inventory export includes exact totals and every assigned and unassigned file
+PASS: Incomplete exported inventory preserves errors and warnings
+PASS: TXT inventory report preserves Unicode and full contents
+PASS: Locked report destination rejects export
+PASS: Failed report export preserves previous file and cleans temporary result
+PASS: Inventory export rejects relative, non-TXT or inside-source destinations
+PASS: Inventory export rejects relative, non-TXT or inside-source destinations
+PASS: Inventory export rejects relative, non-TXT or inside-source destinations
+PASS: Report export never overwrites source content
+PASS: Inventory export is unavailable before scan
+PASS: Export includes full inventory even when screen filter hides assigned files
+PASS: Successful export reports saved path without modifying project or inventory
+PASS: Cancelled report chooser preserves files and report
+PASS: Export write failure shows error and allows retry with retained inventory
+PASS: Invalidated inventory cannot export a stale report
+PASS: Export uses metadata snapshot captured by scan
+PASS: Demo project defines required core and two independent optional components
+PASS: Demo project resolves current payload location and includes appearance and license
+PASS: Prepared demo project passes preflight without errors or warnings
+PASS: Demo project assigns every supplied sample file
+PASS: Each demo project uses independent mutable settings
+PASS: Opening demo creates an unsaved session and navigates to components
+PASS: Unsaved demo does not add a nonexistent project to recent history
+PASS: Cancelled demo replacement preserves unsaved work
+PASS: Demo replacement saves prior session when requested
+PASS: Demo can be saved as a normal version-one JSON project
+PASS: Missing bundled demo assets show an error without replacing current work
+PASS: Full demo: native sources and rebuild script ship beside the payload
+PASS: Full demo: required Program and optional Docs/Saves are preconfigured and selected
+PASS: Full demo: moving the example resolves all asset paths at its new location
+PASS: Full demo: preflight accepts the complete example and reports only the expected system-actions warning
+PASS: Full demo: all twelve mixed-content payload files are assigned exactly once
+PASS: Full demo: payload covers native executables, libraries, font, configuration and nested pictures
+PASS: Full demo: font and its redistribution license are in the same required component
+PASS: Full demo: main EXE is native Windows x64 without a CLR dependency
+PASS: Full demo: shipped native EXE declares Windows 10/11 compatibility in its embedded manifest
+PASS: Full demo: native application runs as its caller without requesting elevation
+PASS: Full demo: DemoCom64.dll is a native COM library for the declared architecture
+PASS: Full demo: DemoCom32.dll is a native COM library for the declared architecture
+PASS: Full demo: pinned unmodified Abel font is readable without installing it into Windows
+PASS: Full demo: copyright license and upstream revision accompany the font
+PASS: Full demo: branding image decodes at its intended size
+PASS: Full demo: branding image decodes at its intended size
+PASS: Full demo: icon, welcome banner and header logo are embedded as branding rather than install payload
+PASS: Full demo: supplied REG agrees with the ready session and the conflict fixture provides distinct prior values
+PASS: Full demo: registry examples are scoped to the demo and their chosen components
+PASS: Full demo: user environment, both DLL registrations and optional document association reach the package
+PASS: Full demo: complex session round-trips components, paths, branding and every system action
+PASS: Full demo: the actual default menu action opens the complete preconfigured example
+PASS: Full demo: each opening returns an independent editable session
+PASS: Full demo: incomplete distribution names the missing required asset
+PASS: Full demo: native app loads its own DLL and creates/releases a COM object without registration
+PASS: Full demo: packaged branding and the mixed payload survive ZIP and executable trailer verification
+PASS: Full demo: selected extraction excludes Docs and retains Saves
+PASS: Full demo: every installed file matches SHA-256 and the only extra file is the installation journal
+PASS: Full demo: file-only test mode creates no COM, registry, environment or shortcut actions
+PASS: Full demo: extracted native EXE and DLL work from the installed Unicode path
+PASS: Full demo: file-only uninstall removes the selected payload and journal
+PASS: Full demo: selected extraction includes Docs and retains Saves
+PASS: Full demo: every installed file matches SHA-256 and the only extra file is the installation journal
+PASS: Full demo: file-only test mode creates no COM, registry, environment or shortcut actions
+PASS: Full demo: extracted native EXE and DLL work from the installed Unicode path
+PASS: Full demo: file-only uninstall removes the selected payload and journal
+PASS: Full demo: relocated package and all install fixtures are cleaned up
+PASS: SHA256 matches standard abc test vector with exact byte length
+PASS: SHA256 supports empty files
+PASS: Ordinary inventory avoids reading file contents for hashes
+PASS: Hash-enabled inventory fingerprints all found files including unassigned ones
+PASS: Full copy comparison includes optional component and ignores unassigned and extra files
+PASS: SHA256 detects corruption even when file size stays identical
+PASS: Copy comparison reports missing assigned file
+PASS: Copy comparison reports unreadable file without crashing
+PASS: Comparison cannot succeed without hashes or a valid target folder
+PASS: Comparison rejects traversal from forged inventory paths
+PASS: Malformed digest cannot enable comparison
+PASS: Unreadable source prevents claiming a complete hash baseline
+PASS: File fingerprint honors cancellation
+PASS: Copy comparison honors cancellation
+PASS: Comparison stays disabled for metadata-only inventory
+PASS: Hash option invalidates report without changing JSON settings
+PASS: Complete hash scan enables comparison command
+PASS: Cancelled comparison folder selection preserves baseline
+PASS: Comparison view reports matching files against captured baseline
+PASS: Comparison view retains baseline and displays changed file
+PASS: Exported TXT includes computed SHA256 values
+PASS: Configuration change clears stale comparison result
+PASS: Active comparison disables conflicting actions and export
+PASS: Cancelled comparison discards late success and keeps baseline for retry
+PASS: Changed configuration cannot display late copy verification success
+PASS: Hashing and comparison preserve source and additional target files
+PASS: DWORD decimal and hex preserve full unsigned 32-bit value
+PASS: QWORD preserves full unsigned 64-bit value
+PASS: Invalid DWORD rejected: 4294967296
+PASS: Invalid QWORD rejected: 18446744073709551616
+PASS: Invalid DWORD rejected: -1
+PASS: Invalid DWORD rejected: 1.0
+PASS: Invalid DWORD rejected: 
+PASS: Invalid QWORD rejected: 0x
+PASS: Invalid DWORD rejected: 0xGG
+PASS: Binary accepts whitespace separated bytes and contiguous hex without changing order
+PASS: Binary rejects incomplete bytes, commas, prefixes and non-hex digits
+PASS: Expandable strings preserve variables and Unicode without local expansion
+PASS: Multi-string CRLF becomes two ordered elements
+PASS: Empty text has explicit string, binary and multi-string meanings
+PASS: Invalid multi-string, NUL, unknown type and null text are diagnosed
+PASS: Default value and case-insensitive component reference are valid
+PASS: Duplicate default parameter across components is rejected ignoring case
+PASS: Different hives are distinct registry targets
+PASS: Malformed registry key diagnosed: 
+PASS: Malformed registry key diagnosed: \Software\Demo
+PASS: Malformed registry key diagnosed: Software\\Demo
+PASS: Malformed registry key diagnosed: Software\Demo\
+PASS: Malformed registry key diagnosed: hKcU\Software\Demo
+PASS: Malformed registry key diagnosed: HKEY_LOCAL_MACHINE
+PASS: Malformed registry key diagnosed: Software/Demo
+PASS: Malformed registry key diagnosed: Software?Demo
+PASS: Missing registry component is diagnosed in registry section
+PASS: Build preflight includes registry value validation
+PASS: NUL in registry value name is rejected
+PASS: Registry validation respects cancellation
+PASS: Empty registry validation also respects cancellation
+PASS: Malformed nullable registry fields produce diagnostics without crashing
+PASS: Registry editor starts empty and cannot remove without selection
+PASS: Adding registry entry updates shared document and dirty state
+PASS: Registry fields and selected component update underlying session
+PASS: Editing registry value marks saved project dirty
+PASS: Reverting registry value restores clean saved snapshot
+PASS: Component rename refreshes registry choices while keeping stable ID
+PASS: Registry component binding protects referenced component from deletion
+PASS: New project replaces registry editor state
+PASS: Reopening JSON restores all registry fields and component binding without dirtying project
+PASS: Making registry action common allows removal of formerly referenced component
+PASS: Removing final registry entry clears selection and shared JSON model
+PASS: Registry navigation selects implemented section
+PASS: Actual registry XAML preserves unsupported loaded values and dangling component until explicit edit
+PASS: Actual registry XAML renders selectable list with space at compact window size
+PASS: Actual registry value TextBox updates view model
+PASS: Actual registry type and component controls bind edits
+PASS: Actual registry component selector survives options refresh without clearing binding
+PASS: Actual registry selector supports common action with null component ID
+PASS: Switching registry rows displays each value without overwriting another entry
+PASS: Registry row selection does not change JSON settings
+PASS: Registry detail editor disables after final row is removed
+PASS: Registry XAML has no data-binding errors
+PASS: REG import preserves Unicode and the default value
+PASS: REG import unescapes quotes and backslashes without treating quoted semicolons as comments
+PASS: REG import decodes unsigned DWORD from hexadecimal
+PASS: REG import joins multiline binary data without losing bytes
+PASS: REG import preserves unexpanded environment references
+PASS: REG import converts UTF16 MULTI_SZ to the existing JSON contract
+PASS: REG import decodes unsigned little-endian QWORD
+PASS: REG import decodes DWORD byte form using little endian
+PASS: REG import supports hex encoded SZ
+PASS: REG import preserves empty string, binary and multi-string values
+PASS: REG import accepts abbreviated hives and semicolons inside key names
+PASS: REG import rejects missing header
+PASS: REG import rejects value before section
+PASS: REG import rejects unsupported hive
+PASS: REG import rejects key deletion
+PASS: REG import rejects value deletion
+PASS: REG import rejects unsupported type
+PASS: REG import rejects DWORD overflow
+PASS: REG import rejects QWORD length
+PASS: REG import rejects malformed binary
+PASS: REG import rejects trailing binary comma
+PASS: REG import rejects truncated continuation
+PASS: REG import rejects unclosed string
+PASS: REG import rejects unknown escape
+PASS: REG import rejects string suffix
+PASS: REG import rejects odd UTF16 bytes
+PASS: REG import rejects unterminated hex string
+PASS: REG import rejects embedded NUL
+PASS: REG import rejects unrepresentable multi-string
+PASS: REG import rejects interior empty multi-string
+PASS: REG import rejects empty section
+PASS: REG import rejects duplicate targets
+PASS: REG import rejects duplicate default targets
+PASS: REG import diagnoses the physical value line
+PASS: REG import enforces the entry count limit
+PASS: REG parser enforces the input text limit
+PASS: Bundled REG example imports all six supported types
+PASS: REG import reads UTF8
+PASS: REG import reads UTF8 BOM
+PASS: REG import reads UTF16 LE
+PASS: REG import reads UTF16 BE
+PASS: REGEDIT4 uses the Windows ANSI code page even with leading comments
+PASS: REGEDIT4 hex strings use ANSI bytes
+PASS: REG import rejects malformed file encoding
+PASS: REG import rejects oversized files before reading them
+PASS: REG import updates the shared document, visible collection, selection and dirty state
+PASS: REG import assigns common actions and reports the imported count
+PASS: REG imported types survive saving and reopening JSON v1
+PASS: REG duplicate import preserves the saved session and selection
+PASS: REG late syntax error leaves no partial changes and reports its line
+PASS: REG late conflict with existing project values also leaves no partial changes
+PASS: REG cancelled file dialog preserves the saved project
+PASS: REG missing file preserves the project
+PASS: REG successful batch raises one document-change notification
+PASS: REG import command is disabled while the workspace cannot be edited
+PASS: Actual registry XAML exposes the bound import button at compact size
+PASS: Actual registry XAML shows imported rows immediately
+PASS: Environment accepts install directory placeholder and case insensitive component references
+PASS: Environment accepts system scope without modifying this computer
+PASS: Environment preserves explicit empty variable values
+PASS: Environment rejects invalid name: 
+PASS: Environment rejects invalid name:  
+PASS: Environment rejects invalid name: BAD=NAME
+PASS: Environment rejects invalid name: BAD?NAME
+PASS: Environment rejects invalid name: BAD?NAME
+PASS: Environment rejects invalid name:  NAME
+PASS: Environment rejects invalid name: NAME 
+PASS: Environment reports unsupported loaded scope
+PASS: Environment rejects embedded NUL rather than truncating values
+PASS: Environment rejects values beyond its configured size limit
+PASS: Environment diagnoses dangling component references
+PASS: Environment rejects duplicate assignments across components ignoring case
+PASS: Environment keeps user and system targets distinct
+PASS: Environment prevents replacing PATH with a normal variable assignment
+PASS: PATH accepts future or variable based directory: %InstallDir%\bin
+PASS: PATH accepts future or variable based directory: C:\Future Program\bin
+PASS: PATH accepts future or variable based directory: \\server\share\bin
+PASS: PATH accepts future or variable based directory: %LocalAppData%
+PASS: PATH rejects malformed or multiple directory entries
+PASS: PATH rejects malformed or multiple directory entries
+PASS: PATH rejects malformed or multiple directory entries
+PASS: PATH rejects malformed or multiple directory entries
+PASS: PATH rejects malformed or multiple directory entries
+PASS: PATH rejects malformed or multiple directory entries
+PASS: PATH rejects malformed or multiple directory entries
+PASS: PATH rejects malformed or multiple directory entries
+PASS: PATH rejects malformed or multiple directory entries
+PASS: PATH rejects malformed or multiple directory entries
+PASS: PATH rejects equivalent repeated entries across components
+PASS: PATH supports several distinct directories in the same scope
+PASS: PATH append mode rejects another variable name
+PASS: Environment reports malformed nullable fields without crashing
+PASS: Environment validation honors cancellation for empty projects
+PASS: Build preflight includes environment editor diagnostics
+PASS: Environment navigation opens an implemented editor with no phantom entries
+PASS: Environment editor changes shared model and dirty state
+PASS: Environment new variables receive distinct default names
+PASS: Environment removal preserves other configured entries
+PASS: Environment persists system scope and stable component binding
+PASS: Environment editing invalidates a saved session
+PASS: Environment reverting a value restores clean state
+PASS: Environment follows component rename without losing binding
+PASS: Environment binding protects its component from deletion
+PASS: Environment PATH action preserves existing PATH and exposes a dedicated mode
+PASS: New project resets environment editor state
+PASS: Environment and PATH round trip through JSON version one without losing selection flags
+PASS: Environment row selection does not modify configuration
+PASS: Clearing an environment binding allows component removal
+PASS: Environment can remove its final action without touching the system
+PASS: Actual environment XAML preserves unsupported loaded scope, name and dangling binding
+PASS: Actual environment XAML exposes a bound add variable command
+PASS: Actual environment text fields update the shared model
+PASS: Actual environment scope and component controls use stable IDs
+PASS: Environment choices refresh without clearing the actual component selector
+PASS: Actual environment PATH checkbox selects PATH and protects its name
+PASS: Adding another component preserves the visible environment binding
+PASS: Environment grid stays usable at compact window size
+PASS: Environment XAML has no binding errors
+PASS: Package planner forwards environment scope, component and unexpanded value
+PASS: Built package preserves PATH append mode and user scope
+PASS: Package planner blocks conflicting environment actions before packaging
+PASS: Environment editor and package checks leave the process PATH unchanged
+PASS: Integration accepts assigned DLL/OCX and EXE with stable case insensitive IDs
+PASS: Registration rejects missing, unassigned, malformed or unsupported library: 
+PASS: Registration rejects missing, unassigned, malformed or unsupported library: ..\escape.dll
+PASS: Registration rejects missing, unassigned, malformed or unsupported library: C:\outside.dll
+PASS: Registration rejects missing, unassigned, malformed or unsupported library: Program/readme.txt
+PASS: Registration rejects missing, unassigned, malformed or unsupported library: unassigned.dll
+PASS: Registration rejects missing, unassigned, malformed or unsupported library: Program/missing.dll
+PASS: Registration rejects missing, unassigned, malformed or unsupported library: Program
+PASS: Registration rejects missing, unassigned, malformed or unsupported library: Program/CON.dll
+PASS: Registration rejects missing, unassigned, malformed or unsupported library: Program/control.DLL:stream
+PASS: Registration retains support for legacy absolute paths inside the source
+PASS: Registration rejects canonical duplicates across absolute and relative paths
+PASS: Association rejects malformed extension
+PASS: Association rejects malformed extension
+PASS: Association rejects malformed extension
+PASS: Association rejects malformed extension
+PASS: Association rejects malformed extension
+PASS: Association rejects malformed extension
+PASS: Association rejects malformed extension
+PASS: Association rejects malformed extension
+PASS: Association rejects malformed extension
+PASS: Association rejects malformed extension
+PASS: Association accepts a Unicode extension and explicit empty description
+PASS: Association rejects duplicate extensions even in different components
+PASS: Association rejects extensions that would overwrite the same engine ProgID
+PASS: Association requires an assigned EXE at a package relative path
+PASS: Association requires an assigned EXE at a package relative path
+PASS: Association requires an assigned EXE at a package relative path
+PASS: Association requires an assigned EXE at a package relative path
+PASS: Association requires an assigned EXE at a package relative path
+PASS: Association requires an assigned EXE at a package relative path
+PASS: Association diagnoses a dangling loaded component reference
+PASS: Association rejects binding to a component that does not guarantee its optional EXE
+PASS: Association accepts its optional EXE component
+PASS: Association supports a global action guarded by EXE presence
+PASS: Association may be conditional on another component when its EXE is required
+PASS: Association rejects NUL instead of silently truncating the description
+PASS: Integration diagnoses nullable loaded fields without a crash
+PASS: Registration refuses a library assigned to ambiguous components
+PASS: Integration validation honors cancellation even with no actions
+PASS: Project preflight uses the same integration validation as the editor
+PASS: Registration rejects a junction file without loading or modifying the external library
+PASS: Integration navigation exposes empty editors without phantom actions
+PASS: Library editing updates JSON model, dirty state and the owning component label
+PASS: Library removal preserves another entry and selection
+PASS: Rejected library browse leaves the current session unchanged
+PASS: Cancelled library browse preserves the selected path
+PASS: Library browse saves a relative path to an assigned source file
+PASS: Association editor configures EXE, description and stable component binding
+PASS: New associations get distinct default extensions
+PASS: Removing another association preserves the original action
+PASS: Association browse rejects a non EXE without mutating the model
+PASS: Integration settings save as part of the existing JSON session
+PASS: Association changes invalidate a saved project
+PASS: Reverting association edits restores clean state
+PASS: Association binding survives component rename
+PASS: Association binding protects its component from deletion
+PASS: Valid integration project participates in the normal build preflight
+PASS: Association editing invalidates previous build validation
+PASS: New project resets both integration editors
+PASS: DLL/OCX and associations round trip through JSON v1 without losing bindings
+PASS: Busy integration editor rejects commands and direct field mutations
+PASS: Association binding can explicitly be cleared
+PASS: Loading invalid integration settings diagnoses them without silently fixing JSON
+PASS: Package planner forwards normalized libraries and complete association settings
+PASS: Real package preserves integration actions and the component owning their files
+PASS: Package planner rechecks removed library files before creating the installer
+PASS: Actual integration XAML preserves invalid loaded fields and the visible unknown component binding
+PASS: Actual integration XAML binds the add library command
+PASS: Actual library path textbox edits the shared project
+PASS: Integration library list remains usable at compact size
+PASS: Actual association fields and component selector edit the shared JSON model
+PASS: Actual association ComboBox preserves its visible selection after rename and add
+PASS: Both integration tabs have no XAML binding errors
+PASS: Package plan includes only assigned files
+PASS: Package plan maps files to stable component IDs
+PASS: Package plan includes optional component content
+PASS: Package plan totals file sizes
+PASS: Branding is copied into the package
+PASS: Project without icon has no icon override
+PASS: Package footer is present in the executable
+PASS: Package manifest round-trips through the executable
+PASS: Payload bytes survive packaging
+PASS: Branding bytes survive packaging
+PASS: Corrupted package is rejected by SHA-256
+PASS: File without package footer is rejected
+PASS: Package path traversal is rejected
+PASS: Package relative path cannot contain parent segments
+PASS: Engine is available with a stub provider
+PASS: Engine creates a real package executable
+PASS: Engine reports final progress
+PASS: Built executable contains the project manifest
+PASS: Engine removes temporary files
+PASS: Valid icon is passed to the self-contained stub build
+PASS: Failed build preserves the previous output file
+PASS: Engine rejects output inside the source directory
+PASS: Engine honors cancellation
+PASS: Engine reports unavailable without a usable stub
+PASS: Unavailable engine cannot report a fake success
+PASS: Repeat install: Docs installed first
+PASS: Repeat install keeps previous component in the merged record
+PASS: Uninstall removes files from both installations
+PASS: Cancellation after extraction rolls files back
+PASS: Install through junction is rejected without touching outside
+PASS: Uninstall through junction is blocked and keeps the record
+PASS: Parent junction above existing install folder is rejected
+PASS: Parent junction above missing install folder is rejected
+PASS: Parent junction above install folder blocks uninstall
+PASS: Uninstall removes empty product folder in Start Menu
+PASS: Uninstall preserves common Desktop folder
+PASS: Uninstall preserves common Quick Launch folder
+PASS: Special product names . and .. do not become path segments
+PASS: Special product folder is a strict child of Start Menu Programs
+PASS: Uninstall does not delete shared Start Menu Programs for product named .
+PASS: Library rollback fresh-cancel: install stops before registry and Apps integration
+PASS: Library rollback fresh-cancel: registrations return to their original state
+PASS: Library rollback fresh-cancel: unregister sees new DLL bytes before file restoration
+PASS: Library rollback fresh-cancel: new DLL file is removed
+PASS: Library rollback fresh-cancel: OCX is retained only when its cleanup fails and excluded component is untouched
+PASS: Library rollback cancels with reverse registration order
+PASS: Library rollback overwrite-cancel: install stops before registry and Apps integration
+PASS: Library rollback overwrite-cancel: registrations return to their original state
+PASS: Library rollback overwrite-cancel: unregister sees new DLL bytes before file restoration
+PASS: Library rollback overwrite-cancel: previous DLL bytes are restored
+PASS: Library rollback overwrite-cancel: OCX is retained only when its cleanup fails and excluded component is untouched
+PASS: Library rollback second-register-fails: install stops before registry and Apps integration
+PASS: Library rollback second-register-fails: registrations return to their original state
+PASS: Library rollback second-register-fails: unregister sees new DLL bytes before file restoration
+PASS: Library rollback second-register-fails: new DLL file is removed
+PASS: Library rollback second-register-fails: OCX is retained only when its cleanup fails and excluded component is untouched
+PASS: Library rollback unregister-fails: install stops before registry and Apps integration
+PASS: Library rollback unregister-fails: failed cleanup is reported with the affected library
+PASS: Library rollback unregister-fails: DLL is preserved for registration cleanup
+PASS: Library rollback unregister-fails: OCX is retained only when its cleanup fails and excluded component is untouched
+PASS: Library rollback unregister-throws: install stops before registry and Apps integration
+PASS: Library rollback unregister-throws: failed cleanup is reported with the affected library
+PASS: Library rollback unregister-throws: DLL is preserved for registration cleanup
+PASS: Library rollback unregister-throws: OCX is retained only when its cleanup fails and excluded component is untouched
+PASS: Library rollback upgrade-cancel: install stops before registry and Apps integration
+PASS: Library rollback upgrade-cancel: registrations return to their original state
+PASS: Library rollback upgrade-cancel: unregister sees new DLL bytes before file restoration
+PASS: Library rollback upgrade-cancel: previous DLL bytes are restored
+PASS: Library rollback upgrade-cancel: OCX is retained only when its cleanup fails and excluded component is untouched
+PASS: Library rollback upgrade-cancel: previous install record is preserved
+PASS: Library rollback upgrade-register-fails: install stops before registry and Apps integration
+PASS: Library rollback upgrade-register-fails: registrations return to their original state
+PASS: Library rollback upgrade-register-fails: unregister sees new DLL bytes before file restoration
+PASS: Library rollback upgrade-register-fails: previous DLL bytes are restored
+PASS: Library rollback upgrade-register-fails: OCX is retained only when its cleanup fails and excluded component is untouched
+PASS: Library rollback upgrade-register-fails: previous install record is preserved
+PASS: Library rollback upgrade-first-register-fails: install stops before registry and Apps integration
+PASS: Library rollback upgrade-first-register-fails: registrations return to their original state
+PASS: Library rollback restores previous registration after a partially failed first registration
+PASS: Library rollback upgrade-first-register-fails: previous DLL bytes are restored
+PASS: Library rollback upgrade-first-register-fails: OCX is retained only when its cleanup fails and excluded component is untouched
+PASS: Library rollback upgrade-first-register-fails: previous install record is preserved
+PASS: Library rollback restore-register-fails: install stops before registry and Apps integration
+PASS: Library rollback restore-register-fails: failed cleanup is reported with the affected library
+PASS: Library rollback restore-register-fails: previous DLL bytes are restored
+PASS: Library rollback restore-register-fails: OCX is retained only when its cleanup fails and excluded component is untouched
+PASS: Library rollback restore-register-fails: previous install record is preserved
+PASS: Library rollback overlap: cancellation happens after the real registry writer overrides the test value
+PASS: Library rollback restores project registry writes before unregistering the new DLL
+PASS: Library rollback leaves the previous DLL and its registration rather than the interim new registration
+PASS: Registry cleanup writes its nested test value
+PASS: Registry rollback removes every newly created intermediate key
+PASS: Registry rollback preserves its preexisting empty parent
+PASS: Registry journal records all four newly created levels
+PASS: Registry rollback is idempotent after its keys have been removed
+PASS: Registry cleanup preserves empty keys that existed before installation
+PASS: Registry ownership never expands to preexisting ancestors
+PASS: Registry cleanup preserves unrelated data added after install: value
+PASS: Registry cleanup preserves ancestors of remaining unrelated data: value
+PASS: Registry cleanup preserves unrelated data added after install: child
+PASS: Registry cleanup preserves ancestors of remaining unrelated data: child
+PASS: Registry cleanup preserves unrelated data added after install: both
+PASS: Registry cleanup preserves ancestors of remaining unrelated data: both
+PASS: Registry cleanup removes an empty owned leaf but preserves new data in its parent
+PASS: Registry cleanup restores the previous value and its original type
+PASS: Writing a preexisting key does not claim ownership of it
+PASS: Registry value conversion is checked before creating any keys
+PASS: Registry journal retains created levels when writing a value subsequently fails
+PASS: Registry rollback cleans intermediate keys after a failed value write
+PASS: Repeated writes through hive aliases do not duplicate created key entries
+PASS: Registry rollback handles mixed hive aliases and path casing
+PASS: Install journal v1 preserves intermediate key ownership across repeated installs
+PASS: Real uninstall removes the nested registry tree from merged installation history
+PASS: Successful nested registry cleanup removes the installation journal
+PASS: Legacy leaf only journals do not authorize deleting unknown ancestors
+PASS: Registry cleanup orders mixed alias journal entries by depth rather than text length
+PASS: Registry cleanup scenarios complete without restoration errors
+PASS: Registry cleanup test removes its complete disposable HKCU namespace
+PASS: Library process: pre-canceled request does not start a process
+PASS: Library process: invalid timeout is rejected before launch
+PASS: Library process: launch failure does not mark a DLL as attempted
+PASS: Library process: success returns the actual exit status with Unicode and spaces in arguments
+PASS: Library process: failure returns the actual exit status with Unicode and spaces in arguments
+PASS: Library process: timeout is reported distinctly
+PASS: Library process: timed-out parent and its owned child have exited before return
+PASS: Library process: interrupted wait is bounded
+PASS: Library process: cancellation is reported distinctly
+PASS: Library process: canceled parent and its owned child have exited before return
+PASS: Library process: interrupted wait is bounded
+PASS: Library process install cancel: reports the correct failure
+PASS: Library process install cancel: payload and old backup are retained only when cleanup is unsafe
+PASS: Library process install cancel: previous journal survives
+PASS: Library process install cancel: undo follows process exit and restores only an attempted old registration
+PASS: Library process install cancel: no owned helper is left running
+PASS: Library process install timeout: reports the correct failure
+PASS: Library process install timeout: payload and old backup are retained only when cleanup is unsafe
+PASS: Library process install timeout: previous journal survives
+PASS: Library process install timeout: undo follows process exit and restores only an attempted old registration
+PASS: Library process install timeout: no owned helper is left running
+PASS: Library process install rollback-timeout: reports the correct failure
+PASS: Library process install rollback-timeout: payload and old backup are retained only when cleanup is unsafe
+PASS: Library process install rollback-timeout: previous journal survives
+PASS: Library process install rollback-timeout: undo follows process exit and restores only an attempted old registration
+PASS: Library process install rollback-timeout: no owned helper is left running
+PASS: Library process install not-started: reports the correct failure
+PASS: Library process install not-started: payload and old backup are retained only when cleanup is unsafe
+PASS: Library process install not-started: previous journal survives
+PASS: Library process install not-started: undo follows process exit and restores only an attempted old registration
+PASS: Library process install not-started: no owned helper is left running
+PASS: Library process install still-running: reports the correct failure
+PASS: Library process install still-running: payload and old backup are retained only when cleanup is unsafe
+PASS: Library process install still-running: previous journal survives
+PASS: Library process install still-running: undo follows process exit and restores only an attempted old registration
+PASS: Library process install still-running: no owned helper is left running
+PASS: Library process uninstall timeout: reports interruption or incomplete cleanup
+PASS: Library process uninstall timeout: preserves payload and journal for retry
+PASS: Library process uninstall timeout: retry completes cleanup
+PASS: Library process uninstall cancel: reports interruption or incomplete cleanup
+PASS: Library process uninstall cancel: preserves payload and journal for retry
+PASS: Library process uninstall cancel: retry completes cleanup
+PASS: Library process uninstall failure: reports interruption or incomplete cleanup
+PASS: Library process uninstall failure: preserves payload and journal for retry
+PASS: Library process uninstall failure: retry completes cleanup
+PASS: Library process uninstall still-running: reports interruption or incomplete cleanup
+PASS: Library process uninstall still-running: preserves payload and journal for retry
+PASS: Library process uninstall still-running: retry completes cleanup
+PASS: Library process: fixtures are cleaned before returning to the suite
+PASS: Wizard licensed: opens on welcome with three components
+PASS: Wizard licensed: page title follows the theme foreground
+PASS: Wizard licensed: welcome offers only forward navigation
+PASS: Wizard blocks forward navigation until the license is accepted
+PASS: Wizard enables next immediately after accepting license
+PASS: Wizard licensed: directory leads to components, not an install action
+PASS: Wizard licensed: invalid directory disables next and explains the error
+PASS: Wizard licensed: invalid directory disables next and explains the error
+PASS: Wizard licensed: invalid directory disables next and explains the error
+PASS: Wizard licensed: invalid directory disables next and explains the error
+PASS: Wizard licensed: invalid directory disables next and explains the error
+PASS: Wizard licensed: valid directory re-enables next without changing pages
+PASS: Wizard licensed: install is offered on the component page
+PASS: Wizard licensed: ordinary buttons use the theme surface color
+PASS: Wizard licensed: primary button text honors its own contrast color (button=#FFFFFFFF, texts=Установить:#FFFFFFFF)
+PASS: Wizard licensed: required and default component choices are reflected in real controls
+PASS: Wizard licensed: back restores next caption and keeps the directory
+PASS: Wizard licensed: component selection survives a round trip
+PASS: Wizard keeps license acceptance and resets next caption when navigating back
+PASS: Wizard ignores a disabled next event on an unaccepted license
+PASS: Wizard licensed: back returns to welcome with the correct next caption
+PASS: Wizard licensed: navigating never creates an installation directory
+PASS: Wizard no-license: opens on welcome with three components
+PASS: Wizard no-license: page title follows the theme foreground
+PASS: Wizard no-license: welcome offers only forward navigation
+PASS: Wizard no-license: directory leads to components, not an install action
+PASS: Wizard no-license: invalid directory disables next and explains the error
+PASS: Wizard no-license: invalid directory disables next and explains the error
+PASS: Wizard no-license: invalid directory disables next and explains the error
+PASS: Wizard no-license: invalid directory disables next and explains the error
+PASS: Wizard no-license: invalid directory disables next and explains the error
+PASS: Wizard no-license: valid directory re-enables next without changing pages
+PASS: Wizard no-license: install is offered on the component page
+PASS: Wizard no-license: ordinary buttons use the theme surface color
+PASS: Wizard no-license: primary button text honors its own contrast color (button=#FFFFFFFF, texts=Установить:#FFFFFFFF)
+PASS: Wizard no-license: required and default component choices are reflected in real controls
+PASS: Wizard no-license: back restores next caption and keeps the directory
+PASS: Wizard no-license: component selection survives a round trip
+PASS: Wizard no-license: back returns to welcome with the correct next caption
+PASS: Wizard no-license: navigating never creates an installation directory
+PASS: Wizard optional-only: opens on welcome with three components
+PASS: Wizard optional-only: page title follows the theme foreground
+PASS: Wizard optional-only: welcome offers only forward navigation
+PASS: Wizard optional-only: directory leads to components, not an install action
+PASS: Wizard optional-only: invalid directory disables next and explains the error
+PASS: Wizard optional-only: invalid directory disables next and explains the error
+PASS: Wizard optional-only: invalid directory disables next and explains the error
+PASS: Wizard optional-only: invalid directory disables next and explains the error
+PASS: Wizard optional-only: invalid directory disables next and explains the error
+PASS: Wizard optional-only: valid directory re-enables next without changing pages
+PASS: Wizard optional-only: install is offered on the component page
+PASS: Wizard optional-only: ordinary buttons use the theme surface color
+PASS: Wizard optional-only: primary button text honors its own contrast color (button=#FFFFFFFF, texts=Установить:#FFFFFFFF)
+PASS: Wizard optional-only: required and default component choices are reflected in real controls
+PASS: Wizard optional-only: back restores next caption and keeps the directory
+PASS: Wizard optional-only: component selection survives a round trip
+PASS: Wizard cannot install an empty optional component selection
+PASS: Wizard ignores disabled install clicks without starting any system action
+PASS: Wizard enables install when an optional component is selected again
+PASS: Wizard optional-only: back returns to welcome with the correct next caption
+PASS: Wizard optional-only: navigating never creates an installation directory
+PASS: Wizard dark: opens on welcome with three components
+PASS: Wizard dark: page title follows the theme foreground
+PASS: Wizard dark: welcome offers only forward navigation
+PASS: Wizard dark: directory leads to components, not an install action
+PASS: Wizard dark: invalid directory disables next and explains the error
+PASS: Wizard dark: invalid directory disables next and explains the error
+PASS: Wizard dark: invalid directory disables next and explains the error
+PASS: Wizard dark: invalid directory disables next and explains the error
+PASS: Wizard dark: invalid directory disables next and explains the error
+PASS: Wizard dark: valid directory re-enables next without changing pages
+PASS: Wizard dark: install is offered on the component page
+PASS: Wizard dark: ordinary buttons use the theme surface color
+PASS: Wizard dark: primary button text honors its own contrast color (button=#FFFFFFFF, texts=Установить:#FFFFFFFF)
+PASS: Wizard dark: required and default component choices are reflected in real controls
+PASS: Wizard dark: back restores next caption and keeps the directory
+PASS: Wizard dark: component selection survives a round trip
+PASS: Wizard dark: back returns to welcome with the correct next caption
+PASS: Wizard dark: navigating never creates an installation directory
+PASS: Full demo wizard: real package displays its banner, header logo and custom icon
+PASS: Full demo wizard: welcome and license come from the saved demo session
+PASS: Full demo wizard: all three demo components start selected
+PASS: Uninstall wizard: incomplete cleanup keeps an enabled retry button
+PASS: Uninstall wizard: incomplete cleanup explains the preserved journal
+PASS: Uninstall wizard: user can close after an unsuccessful cleanup
+PASS: Setup wizard XAML has no binding errors during layout
+PASS: Setup wizard test finishes after its package files and owned directory are cleaned up
+All checks passed.
+Проверка проекта и назначенных файлов…
+Поиск назначенных файлов…
+Файлов в пакете: 12. Расчёт SHA-256…
+Пакет подготовлен к сжатию.
+Поиск автономного мастера…
+Подготовка автономного мастера установки…
+Публикация мастера (первый запуск может занять до минуты)…
+Мастер собран.
+Упаковка файлов…
+Сжатие 12 файлов…
+Добавление пакета к установщику…
+Установщик создан: C:\Users\Admin\Desktop\mini-project\artifacts\submission-work-de1e621b474d4fd1a85d8df8a36d54bc\demo\Setup.exe
+Verified 12 payload files, 3 components, banner, logo and icon.
+Session: C:\Users\Admin\Desktop\mini-project\artifacts\submission-work-de1e621b474d4fd1a85d8df8a36d54bc\demo\full-demo.installer.json
+Installer: C:\Users\Admin\Desktop\mini-project\artifacts\submission-work-de1e621b474d4fd1a85d8df8a36d54bc\demo\Setup.exe
+SHA-256: 7ACEF18C8F8B9A9E6651296EF44BD30B68DE620FEB89DBDE0D72831654FDF3A3
+  Определение проектов для восстановления...
+  Восстановлен C:\Users\Admin\Desktop\mini-project\src\InstallerBuilder.Package\InstallerBuilder.Package.csproj (за 115 мс).
+  Восстановлен C:\Users\Admin\Desktop\mini-project\src\InstallerBuilder.App\InstallerBuilder.App.csproj (за 115 мс).
+  InstallerBuilder.Package -> C:\Users\Admin\Desktop\mini-project\artifacts\submission-work-de1e621b474d4fd1a85d8df8a36d54bc\app\bin\InstallerBuilder.Package\release\InstallerBuilder.Package.dll
+  InstallerBuilder.App -> C:\Users\Admin\Desktop\mini-project\artifacts\submission-work-de1e621b474d4fd1a85d8df8a36d54bc\app\bin\InstallerBuilder.App\release_win-x64\InstallerBuilder.App.dll
+  InstallerBuilder.App -> C:\Users\Admin\Desktop\mini-project\artifacts\InstallerBuilder-ready-20261210-fixed\Builder\
+  Определение проектов для восстановления...
+  Восстановлен C:\Users\Admin\Desktop\mini-project\src\InstallerBuilder.Package\InstallerBuilder.Package.csproj (за 117 мс).
+  Восстановлен C:\Users\Admin\Desktop\mini-project\src\InstallerBuilder.SetupStub\InstallerBuilder.SetupStub.csproj (за 117 мс).
+  InstallerBuilder.Package -> C:\Users\Admin\Desktop\mini-project\artifacts\submission-work-de1e621b474d4fd1a85d8df8a36d54bc\stub\bin\InstallerBuilder.Package\release\InstallerBuilder.Package.dll
+  InstallerBuilder.SetupStub -> C:\Users\Admin\Desktop\mini-project\artifacts\submission-work-de1e621b474d4fd1a85d8df8a36d54bc\stub\bin\InstallerBuilder.SetupStub\release_win-x64\InstallerBuilder.SetupStub.dll
+  InstallerBuilder.SetupStub -> C:\Users\Admin\Desktop\mini-project\artifacts\InstallerBuilder-ready-20261210-fixed\Builder\SetupStub\

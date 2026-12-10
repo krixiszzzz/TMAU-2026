@@ -1,0 +1,134 @@
+<UserControl x:Class="InstallerBuilder.App.Views.AppearanceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:automation="clr-namespace:System.Windows.Automation;assembly=PresentationCore">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="VisibleIf"/>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="Margin" Value="0,0,8,12"/>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap"/></DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Foreground" Value="#526581"/>
+            <Setter Property="Margin" Value="0,6,0,12"/>
+        </Style>
+        <Style x:Key="Error" TargetType="TextBlock" BasedOn="{StaticResource Hint}">
+            <Setter Property="Foreground" Value="#B42318"/>
+            <Style.Triggers>
+                <Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="24"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="Тема и цвет" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,16"/>
+                <Label Content="Тема мастера" Target="{Binding ElementName=ThemePicker}"/>
+                <ComboBox x:Name="ThemePicker" SelectedValuePath="Tag" SelectedValue="{Binding Theme}" Padding="8" Margin="0,6,0,10">
+                    <ComboBoxItem Content="Системная" Tag="System"/>
+                    <ComboBoxItem Content="Светлая" Tag="Light"/>
+                    <ComboBoxItem Content="Тёмная" Tag="Dark"/>
+                </ComboBox>
+                <TextBlock Text="{Binding ThemeError}" Style="{StaticResource Error}"/>
+                <Label Content="Основной цвет (#RRGGBB)" Target="{Binding ElementName=AccentColor}"/>
+                <DockPanel>
+                    <Border DockPanel.Dock="Right" Width="36" Height="36" Background="{Binding AccentBrush}" CornerRadius="5" Margin="8,6,0,6"/>
+                    <TextBox x:Name="AccentColor" Text="{Binding AccentColor, UpdateSourceTrigger=PropertyChanged}" Margin="0,6,0,6"/>
+                </DockPanel>
+                <TextBlock Text="{Binding ColorError}" Style="{StaticResource Error}"/>
+                <WrapPanel>
+                    <Button Content="Синий" Command="{Binding BlueCommand}"/>
+                    <Button Content="Зелёный" Command="{Binding GreenCommand}"/>
+                    <Button Content="Фиолетовый" Command="{Binding VioletCommand}"/>
+                </WrapPanel>
+
+                <TextBlock Text="Изображения" FontSize="19" FontWeight="SemiBold" Margin="0,12,0,16"/>
+                <Label Content="Баннер приветствия и завершения" Target="{Binding ElementName=BannerPath}"/>
+                <TextBox x:Name="BannerPath" Text="{Binding BannerPath, UpdateSourceTrigger=PropertyChanged}" Margin="0,6,0,6"/>
+                <TextBlock Text="{Binding BannerError}" Style="{StaticResource Error}"/>
+                <WrapPanel>
+                    <Button Content="Выбрать…" Command="{Binding BrowseBannerCommand}"/>
+                    <Button Content="Очистить" Command="{Binding ClearBannerCommand}"/>
+                </WrapPanel>
+                <Label Content="Логотип промежуточных страниц" Target="{Binding ElementName=HeaderImagePath}"/>
+                <TextBox x:Name="HeaderImagePath" Text="{Binding HeaderImagePath, UpdateSourceTrigger=PropertyChanged}" Margin="0,6,0,6"/>
+                <TextBlock Text="{Binding LogoError}" Style="{StaticResource Error}"/>
+                <WrapPanel>
+                    <Button Content="Выбрать…" Command="{Binding BrowseLogoCommand}"/>
+                    <Button Content="Очистить" Command="{Binding ClearLogoCommand}"/>
+                </WrapPanel>
+                <TextBlock Text="PNG, JPG или BMP. Широкое изображение подойдёт для баннера, компактное — для логотипа. Поля можно оставить пустыми."
+                           Style="{StaticResource Hint}"/>
+
+                <TextBlock Text="Тексты мастера" FontSize="19" FontWeight="SemiBold" Margin="0,12,0,16"/>
+                <Label Content="Приветственное сообщение" Target="{Binding ElementName=WelcomeText}"/>
+                <TextBox x:Name="WelcomeText" Text="{Binding WelcomeText, UpdateSourceTrigger=PropertyChanged}"
+                         AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Height="105"/>
+                <Label Content="Лицензия или Readme (необязательно)" Target="{Binding ElementName=LicenseText}"/>
+                <TextBox x:Name="LicenseText" Text="{Binding LicenseText, UpdateSourceTrigger=PropertyChanged}"
+                         AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Height="150" Margin="0,6,0,8"/>
+                <Button Content="Загрузить текст из .txt…" Command="{Binding ImportLicenseCommand}" HorizontalAlignment="Left"/>
+                <TextBlock Text="UTF-8 или UTF-16 с BOM. Пустая лицензия означает пропуск этого шага. Незавершённые настройки можно сохранить как черновик."
+                           Style="{StaticResource Hint}"/>
+            </StackPanel>
+        </ScrollViewer>
+        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="0,0,4,0">
+                <TextBlock Text="Предпросмотр мастера" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,16" TextWrapping="Wrap"/>
+                <ComboBox x:Name="PreviewPagePicker" SelectedIndex="{Binding PreviewPage}" Padding="8" Margin="0,0,0,12"
+                          automation:AutomationProperties.Name="Страница предпросмотра">
+                    <ComboBoxItem Content="Приветствие"/>
+                    <ComboBoxItem Content="Путь установки"/>
+                    <ComboBoxItem Content="Лицензия"/>
+                    <ComboBoxItem Content="Завершение"/>
+                </ComboBox>
+                <Border Background="{Binding PreviewBackground}" BorderBrush="#D4DCE8" BorderThickness="1" CornerRadius="8" ClipToBounds="True">
+                    <StackPanel>
+                        <Border Background="{Binding AccentBrush}" Height="5"/>
+                        <Image Source="{Binding BannerImage}" Height="105" Stretch="UniformToFill"
+                               Visibility="{Binding ShowBanner, Converter={StaticResource VisibleIf}}"/>
+                        <StackPanel Margin="18">
+                            <DockPanel Margin="0,0,0,18">
+                                <Image Source="{Binding LogoImage}" Width="36" Height="36" Stretch="Uniform" Margin="0,0,10,0"
+                                       Visibility="{Binding ShowLogo, Converter={StaticResource VisibleIf}}"/>
+                                <TextBlock Text="{Binding ProductName}" Foreground="{Binding PreviewMuted}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                            </DockPanel>
+                            <TextBlock Text="{Binding PreviewTitle}" Foreground="{Binding PreviewForeground}" FontSize="20" FontWeight="SemiBold"
+                                       TextWrapping="Wrap" Margin="0,0,0,16"/>
+                            <ScrollViewer MaxHeight="180" MinHeight="100" VerticalScrollBarVisibility="Auto"
+                                          Visibility="{Binding ShowDescription, Converter={StaticResource VisibleIf}}">
+                                <TextBlock Text="{Binding PreviewDescription}" Foreground="{Binding PreviewForeground}" TextWrapping="Wrap" FontSize="14"/>
+                            </ScrollViewer>
+                            <Border Background="{Binding PreviewSurface}" Padding="12"
+                                    Visibility="{Binding ShowLicense, Converter={StaticResource VisibleIf}}">
+                                <ScrollViewer Height="160" VerticalScrollBarVisibility="Auto">
+                                    <TextBlock Text="{Binding PreviewLicense}" Foreground="{Binding PreviewForeground}" TextWrapping="Wrap"/>
+                                </ScrollViewer>
+                            </Border>
+                            <Border Background="{Binding AccentBrush}" Padding="16,9" HorizontalAlignment="Right" CornerRadius="4" Margin="0,24,0,0">
+                                <TextBlock Text="{Binding NextButtonText}" Foreground="{Binding AccentForeground}" FontWeight="SemiBold"/>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="{Binding ResolvedTheme}" Style="{StaticResource Hint}"/>
+                <TextBlock Text="Это макет оформления. Окончательный вид страниц появится после подключения движка установки."
+                           Style="{StaticResource Hint}"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

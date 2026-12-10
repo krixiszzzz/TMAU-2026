@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="../../examples/registry-import/*.reg" Link="DemoAssets/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../examples/full-demo/**/*" Link="DemoAssets/FullDemo/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/InstallerBuilder.Package/InstallerBuilder.Package.csproj" />
+    <ProjectReference Include="../../src/InstallerBuilder.SetupStub/InstallerBuilder.SetupStub.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../src/InstallerBuilder.App/Models/*.cs" Link="Models/%(Filename)%(Extension)" />
+    <Compile Include="../../src/InstallerBuilder.App/Infrastructure/*.cs" Link="Infrastructure/%(Filename)%(Extension)" />
+    <Compile Include="../../src/InstallerBuilder.App/ViewModels/*.cs" Link="ViewModels/%(Filename)%(Extension)" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/ProjectFileService.cs" Link="ProjectFileService.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/IProjectDialogs.cs" Link="IProjectDialogs.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/InstallationValidation.cs" Link="InstallationValidation.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/ComponentPaths.cs" Link="ComponentPaths.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/SourceTreeService.cs" Link="SourceTreeService.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/PackageInventoryService.cs" Link="PackageInventoryService.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/AtomicTextFile.cs" Link="AtomicTextFile.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/RecentProjectsService.cs" Link="RecentProjectsService.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/PackageInventoryReportService.cs" Link="PackageInventoryReportService.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/DemoProjectService.cs" Link="DemoProjectService.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/FileFingerprintService.cs" Link="FileFingerprintService.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/PackageIntegrityService.cs" Link="PackageIntegrityService.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/ImagePreviewService.cs" Link="ImagePreviewService.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/SystemThemeService.cs" Link="SystemThemeService.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/ProjectValidationService.cs" Link="ProjectValidationService.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/RegistrySettingsValidation.cs" Link="RegistrySettingsValidation.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/EnvironmentSettingsValidation.cs" Link="EnvironmentSettingsValidation.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/SystemIntegrationValidation.cs" Link="SystemIntegrationValidation.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/RegistryImportService.cs" Link="RegistryImportService.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/IInstallerBuildEngine.cs" Link="IInstallerBuildEngine.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/SetupPackagePlanner.cs" Link="SetupPackagePlanner.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/SetupInstallerBuildEngine.cs" Link="SetupInstallerBuildEngine.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/ElevatedBuildProtocol.cs" Link="ElevatedBuildProtocol.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/SetupStubProvider.cs" Link="SetupStubProvider.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Services/SetupIconValidator.cs" Link="SetupIconValidator.cs" />
+    <Page Include="../../src/InstallerBuilder.App/Views/ComponentsView.xaml" Link="Views/ComponentsView.xaml" />
+    <Compile Include="../../src/InstallerBuilder.App/Views/ComponentsView.xaml.cs" Link="Views/ComponentsView.xaml.cs" />
+    <Page Include="../../src/InstallerBuilder.App/Views/RegistryView.xaml" Link="Views/RegistryView.xaml" />
+    <Page Include="../../src/InstallerBuilder.App/Views/EnvironmentView.xaml" Link="Views/EnvironmentView.xaml" />
+    <Page Include="../../src/InstallerBuilder.App/Views/SystemIntegrationView.xaml" Link="Views/SystemIntegrationView.xaml" />
+    <Compile Include="../../src/InstallerBuilder.App/Views/SystemIntegrationView.xaml.cs" Link="Views/SystemIntegrationView.xaml.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Views/EnvironmentView.xaml.cs" Link="Views/EnvironmentView.xaml.cs" />
+    <Compile Include="../../src/InstallerBuilder.App/Views/RegistryView.xaml.cs" Link="Views/RegistryView.xaml.cs" />
+  </ItemGroup>
+</Project>

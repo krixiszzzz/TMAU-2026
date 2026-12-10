@@ -1,0 +1,9 @@
+{
+  "commit": "eea2ff895974827cfd2876ccff18287ec8504d3f",
+  "sdk": "10.0.405",
+  "runtime": "10.0.16",
+  "platform": "win-x64",
+  "automatedChecks": 784,
+  "buildTimeUtc": "2026-12-10T13:46:02.8880712Z",
+  "systemAcceptance": "See Documentation/SPECIFICATION.md: Maxim reported VM acceptance on the previous .NET 9 build. This new .NET 10 artifact requires a new VM acceptance run."
+}

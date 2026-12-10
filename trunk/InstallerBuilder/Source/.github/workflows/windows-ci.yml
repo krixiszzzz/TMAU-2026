@@ -1,0 +1,53 @@
+name: Windows CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-checks:
+    name: Build and checks (Windows)
+    runs-on: windows-2022
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      DOTNET_NOLOGO: 'true'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install project .NET SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore application
+        run: dotnet restore InstallerBuilder.sln
+
+      - name: Build WPF application
+        run: dotnet build InstallerBuilder.sln --configuration Release --no-restore
+
+      - name: Build demo packaging utility
+        run: dotnet build tools/InstallerBuilder.DemoPack/InstallerBuilder.DemoPack.csproj --configuration Release
+
+      # Checks are a separate console project, not a dotnet test project or solution member.
+      - name: Restore checks
+        run: dotnet restore tests/InstallerBuilder.Checks/InstallerBuilder.Checks.csproj
+
+      - name: Run automated checks
+        run: dotnet run --project tests/InstallerBuilder.Checks/InstallerBuilder.Checks.csproj --configuration Release --no-restore

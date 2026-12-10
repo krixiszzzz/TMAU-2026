@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "name": "InstallerBuilder Full Demo",
+    "version": "1.0.0",
+    "publisher": "Учебная команда",
+    "website": ""
+  },
+  "sourceDirectory": "payload",
+  "components": [
+    { "id": "demo-core", "name": "Программа", "required": true, "selectedByDefault": true, "relativePaths": ["Program"] },
+    { "id": "demo-docs", "name": "Документация", "required": false, "selectedByDefault": true, "relativePaths": ["Docs"] },
+    { "id": "demo-saves", "name": "Сохранения", "required": false, "selectedByDefault": true, "relativePaths": ["Saves"] }
+  ],
+  "appearance": {
+    "theme": "Light",
+    "accentColor": "#7C3AED",
+    "bannerPath": "branding/banner.png",
+    "headerImagePath": "branding/logo.png",
+    "welcomeText": "Добро пожаловать! Этот пакет показывает установку программы, документов и сохранений. Выберите нужные компоненты.",
+    "licenseText": "Учебный демонстрационный пакет InstallerBuilder.\nИсходники приложения и COM-библиотек доступны в native/.\nШрифт Abel распространяется без изменений по SIL Open Font License 1.1; лицензия входит в обязательный компонент Program.\nСистемные действия этого примера проверяйте в тестовой Windows VM."
+  },
+  "installation": {
+    "defaultDirectory": "%LocalAppData%\\InstallerBuilderFullDemo",
+    "mainFile": "Program\\DemoApp.exe",
+    "iconPath": "branding/setup.ico",
+    "desktopShortcut": true,
+    "startMenuShortcut": true,
+    "quickLaunchShortcut": false
+  },
+  "registry": [
+    { "hive": "HKCU", "key": "Software\\InstallerBuilderFullDemo", "name": "Version", "kind": "SZ", "value": "1.0.0", "componentId": "demo-core" },
+    { "hive": "HKCU", "key": "Software\\InstallerBuilderFullDemo", "name": "InstallDirectory", "kind": "SZ", "value": "%InstallDir%", "componentId": "demo-core" },
+    { "hive": "HKCU", "key": "Software\\InstallerBuilderFullDemo", "name": "Enabled", "kind": "DWORD", "value": "1", "componentId": "demo-core" },
+    { "hive": "HKCU", "key": "Software\\InstallerBuilderFullDemo", "name": "SampleBytes", "kind": "BINARY", "value": "49 42 00 FF", "componentId": "demo-core" },
+    { "hive": "HKCU", "key": "Software\\InstallerBuilderFullDemo", "name": "DocsInstalled", "kind": "DWORD", "value": "1", "componentId": "demo-docs" },
+    { "hive": "HKCU", "key": "Software\\InstallerBuilderFullDemo", "name": "SavesDirectory", "kind": "SZ", "value": "%InstallDir%\\Saves", "componentId": "demo-saves" }
+  ],
+  "environment": [
+    { "name": "INSTALLERBUILDER_FULL_DEMO_HOME", "value": "%InstallDir%", "scope": "User", "appendToPath": false, "componentId": "demo-core" },
+    { "name": "Path", "value": "%InstallDir%\\Program", "scope": "User", "appendToPath": true, "componentId": "demo-core" }
+  ],
+  "registeredLibraries": ["Program\\DemoCom64.dll", "Program\\DemoCom32.dll"],
+  "fileAssociations": [
+    { "extension": ".ibdemo", "description": "InstallerBuilder Demo Document", "executableRelativePath": "Program\\DemoApp.exe", "componentId": "demo-docs" }
+  ]
+}

@@ -1,0 +1,40 @@
+name: Submission package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['codex/submission-package']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: submission-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Build, check and package
+        run: ./scripts/Build-Submission.ps1 -OutputDirectory artifacts/InstallerBuilder-submission
+      - name: Save submission ZIP and checksum
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: InstallerBuilder-submission
+          path: |
+            artifacts/InstallerBuilder-submission.zip
+            artifacts/InstallerBuilder-submission.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

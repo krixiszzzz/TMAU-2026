@@ -1,0 +1,37 @@
+name: InstallerBuilder Windows
+
+on:
+  push:
+    branches: [main, 'codex/installer-delivery']
+    paths: ['trunk/InstallerBuilder/**', '.github/workflows/installerbuilder.yml']
+  pull_request:
+    paths: ['trunk/InstallerBuilder/**', '.github/workflows/installerbuilder.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: trunk/InstallerBuilder/Source
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          global-json-file: trunk/InstallerBuilder/Source/global.json
+      - name: Verify delivered files
+        working-directory: trunk/InstallerBuilder
+        run: ./Verify-Submission.ps1
+      - name: Build solution
+        run: dotnet build InstallerBuilder.sln -c Release
+      - name: Build demo packaging utility
+        run: dotnet build tools/InstallerBuilder.DemoPack/InstallerBuilder.DemoPack.csproj -c Release
+      - name: Run automated checks
+        run: dotnet run --project tests/InstallerBuilder.Checks/InstallerBuilder.Checks.csproj -c Release

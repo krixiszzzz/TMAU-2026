@@ -1,0 +1,6 @@
+{
+  "profile": "Демонстрация",
+  "level": 1,
+  "component": "Saves",
+  "items": ["первый запуск", "проверка Unicode"]
+}

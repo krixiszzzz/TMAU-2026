@@ -1,0 +1,9 @@
+Windows Registry Editor Version 5.00
+
+; Optional fixture for an isolated test VM BEFORE installation.
+; Export the original key first. These differ from the ready demo session.
+[HKEY_CURRENT_USER\Software\InstallerBuilderFullDemo]
+"Version"="0.9.0"
+"InstallDirectory"="C:\\InstallerBuilderOldDemo"
+"Enabled"=dword:00000000
+"SampleBytes"=hex:01,02,03

@@ -1,0 +1,4 @@
+Abel by Matthew Desmond. Unmodified Google Fonts distribution.
+Source: https://github.com/google/fonts/tree/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/abel
+License: SIL Open Font License 1.1 (OFL.txt alongside this file).
+Downloaded: 2026-12-04

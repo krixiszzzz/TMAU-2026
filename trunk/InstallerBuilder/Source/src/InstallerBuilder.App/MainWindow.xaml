@@ -1,0 +1,222 @@
+<Window x:Class="InstallerBuilder.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:InstallerBuilder.App.Views"
+        Title="{Binding WindowTitle}" Height="760" Width="1120"
+        MinHeight="620" MinWidth="900" WindowStartupLocation="CenterScreen"
+        Background="#F3F5F9" FontFamily="Segoe UI" Foreground="#17243B">
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="12,9"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#D4DCE8"/>
+            <Setter Property="Margin" Value="0,6,0,18"/>
+        </Style>
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="12,13"/>
+            <Setter Property="Margin" Value="0,3"/>
+        </Style>
+    </Window.Resources>
+    <Window.InputBindings>
+        <KeyBinding Key="N" Modifiers="Control" Command="{Binding NewCommand}"/>
+        <KeyBinding Key="O" Modifiers="Control" Command="{Binding OpenCommand}"/>
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding SaveCommand}"/>
+        <KeyBinding Key="S" Modifiers="Control+Shift" Command="{Binding SaveAsCommand}"/>
+    </Window.InputBindings>
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" Padding="8,4">
+            <MenuItem Header="_Файл">
+                <MenuItem Header="_Новый" Command="{Binding NewCommand}" InputGestureText="Ctrl+N"/>
+                <MenuItem Header="_Открыть…" Command="{Binding OpenCommand}" InputGestureText="Ctrl+O"/>
+                <MenuItem Header="Демонстрационный проект" Command="{Binding OpenDemoCommand}"/>
+                <MenuItem Header="Недавние проекты" ItemsSource="{Binding RecentProjects}" IsEnabled="{Binding HasRecentProjects}">
+                    <MenuItem.ItemContainerStyle>
+                        <Style TargetType="MenuItem">
+                            <Setter Property="Header" Value="{Binding Label}"/>
+                            <Setter Property="ToolTip" Value="{Binding Path}"/>
+                            <Setter Property="Command" Value="{Binding OpenCommand}"/>
+                        </Style>
+                    </MenuItem.ItemContainerStyle>
+                </MenuItem>
+                <MenuItem Header="Очистить список недавних" Command="{Binding ClearRecentProjectsCommand}"/>
+                <Separator/>
+                <MenuItem Header="_Сохранить" Command="{Binding SaveCommand}" InputGestureText="Ctrl+S"/>
+                <MenuItem Header="Сохранить _как…" Command="{Binding SaveAsCommand}" InputGestureText="Ctrl+Shift+S"/>
+            </MenuItem>
+        </Menu>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Border Background="#142239" Padding="20,30">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="10,0,0,28">
+                    <TextBlock Text="INSTALLER" Foreground="White" FontSize="23" FontWeight="Bold"/>
+                    <TextBlock Text="Конструктор установщиков" Foreground="#AABBD3" Margin="0,8,0,0"/>
+                </StackPanel>
+                <TextBlock DockPanel.Dock="Bottom" Text="Настройки установщика" Foreground="#AABBD3" Margin="10,20,0,0"/>
+                <ListBox ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection}"
+                         DisplayMemberPath="Label" Background="Transparent" BorderThickness="0"
+                         Foreground="White" FontSize="14"/>
+            </DockPanel>
+        </Border>
+        <Grid Grid.Column="1" Margin="36,30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel Margin="0,0,0,24">
+                <TextBlock Text="{Binding Project.Name}" Foreground="#526581" FontSize="13"/>
+                <TextBlock Text="{Binding SelectedSection.Title}" FontSize="30" FontWeight="SemiBold" Margin="0,9,0,8"/>
+                <TextBlock Text="{Binding SelectedSection.Description}" Foreground="#526581" TextWrapping="Wrap"/>
+            </StackPanel>
+            <Border Grid.Row="1" Background="White" CornerRadius="12" Padding="28">
+                <Grid>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" IsEnabled="{Binding CanEdit}">
+                        <ScrollViewer.Style>
+                            <Style TargetType="ScrollViewer">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedSection.IsMetadata}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ScrollViewer.Style>
+                        <StackPanel MaxWidth="640">
+                            <TextBlock Text="Метаданные продукта" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,20"/>
+                            <Label Content="Название программы или сборки" Target="{Binding ElementName=ProductName}" Padding="0"/>
+                            <TextBox x:Name="ProductName" Text="{Binding Project.Name, UpdateSourceTrigger=PropertyChanged}"/>
+                            <Label Content="Версия" Target="{Binding ElementName=ProductVersion}" Padding="0"/>
+                            <TextBox x:Name="ProductVersion" Text="{Binding Project.Version, UpdateSourceTrigger=PropertyChanged}"/>
+                            <Label Content="Автор / компания" Target="{Binding ElementName=Publisher}" Padding="0"/>
+                            <TextBox x:Name="Publisher" Text="{Binding Project.Publisher, UpdateSourceTrigger=PropertyChanged}"/>
+                            <Label Content="Веб-сайт" Target="{Binding ElementName=Website}" Padding="0"/>
+                            <TextBox x:Name="Website" Text="{Binding Project.Website, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <views:ComponentsView DataContext="{Binding Components}"
+                                          IsEnabled="{Binding DataContext.CanEdit, RelativeSource={RelativeSource AncestorType=Window}}">
+                        <views:ComponentsView.Style>
+                            <Style TargetType="views:ComponentsView">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.SelectedSection.IsComponents, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </views:ComponentsView.Style>
+                    </views:ComponentsView>
+                    <views:RegistryView DataContext="{Binding Registry}"
+                                        IsEnabled="{Binding DataContext.CanEdit, RelativeSource={RelativeSource AncestorType=Window}}">
+                        <views:RegistryView.Style>
+                            <Style TargetType="views:RegistryView">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.SelectedSection.IsRegistry, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </views:RegistryView.Style>
+                    </views:RegistryView>
+                    <views:EnvironmentView DataContext="{Binding Environment}"
+                                           IsEnabled="{Binding DataContext.CanEdit, RelativeSource={RelativeSource AncestorType=Window}}">
+                        <views:EnvironmentView.Style>
+                            <Style TargetType="views:EnvironmentView">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.SelectedSection.IsEnvironment, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </views:EnvironmentView.Style>
+                    </views:EnvironmentView>
+                    <views:SystemIntegrationView DataContext="{Binding Integration}"
+                                                 IsEnabled="{Binding DataContext.CanEdit, RelativeSource={RelativeSource AncestorType=Window}}">
+                        <views:SystemIntegrationView.Style>
+                            <Style TargetType="views:SystemIntegrationView">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.SelectedSection.IsIntegration, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </views:SystemIntegrationView.Style>
+                    </views:SystemIntegrationView>
+                    <views:BuildView DataContext="{Binding Build}">
+                        <views:BuildView.Style>
+                            <Style TargetType="views:BuildView">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.SelectedSection.IsBuild, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </views:BuildView.Style>
+                    </views:BuildView>
+                    <views:AppearanceView DataContext="{Binding Appearance}"
+                                          IsEnabled="{Binding DataContext.CanEdit, RelativeSource={RelativeSource AncestorType=Window}}">
+                        <views:AppearanceView.Style>
+                            <Style TargetType="views:AppearanceView">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.SelectedSection.IsAppearance, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </views:AppearanceView.Style>
+                    </views:AppearanceView>
+                    <views:InstallationView DataContext="{Binding Installation}"
+                                            IsEnabled="{Binding DataContext.CanEdit, RelativeSource={RelativeSource AncestorType=Window}}">
+                        <views:InstallationView.Style>
+                            <Style TargetType="views:InstallationView">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.SelectedSection.IsInstallation, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </views:InstallationView.Style>
+                    </views:InstallationView>
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="460">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedSection.IsPlaceholder}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="Раздел запланирован" FontSize="22" FontWeight="SemiBold" TextAlignment="Center"/>
+                        <TextBlock Text="{Binding SelectedSection.Description}" TextWrapping="Wrap" TextAlignment="Center"
+                                   Foreground="#526581" Margin="0,16,0,0" FontSize="15"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <StackPanel Grid.Row="2" Margin="0,18,0,0">
+                <TextBlock Text="{Binding FileStatus}" Foreground="#526581" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding HistoryNotice}" Foreground="#B42318" TextWrapping="Wrap">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Style.Triggers>
+                                <Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </StackPanel>
+        </Grid>
+    </Grid>
+    </DockPanel>
+</Window>

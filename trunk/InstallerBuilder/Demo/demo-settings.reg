@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+; Import this file in the builder. It is data for the installer, not a script to run.
+[HKEY_CURRENT_USER\Software\InstallerBuilderFullDemo]
+"Version"="1.0.0"
+"InstallDirectory"="%InstallDir%"
+"Enabled"=dword:00000001
+"SampleBytes"=hex:49,42,00,ff

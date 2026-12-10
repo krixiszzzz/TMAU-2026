@@ -1,0 +1,94 @@
+<UserControl x:Class="InstallerBuilder.App.Views.RegistryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="0,0,8,8"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="Margin" Value="0,4,0,10"/>
+            <Setter Property="BorderBrush" Value="#D4DCE8"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="Margin" Value="0,4,0,10"/>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#526581"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="2*" MinHeight="85"/>
+            <RowDefinition Height="3*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Записи будут применяться будущим установщиком. Сейчас вы редактируете настройки проекта."
+                   Style="{StaticResource Hint}"/>
+        <WrapPanel Grid.Row="1">
+            <Button Content="Добавить запись" Command="{Binding AddCommand}"/>
+            <Button Content="Удалить запись" Command="{Binding RemoveCommand}"/>
+            <Button x:Name="ImportRegistryButton" Content="Импорт .reg…" Command="{Binding ImportCommand}"
+                    ToolTip="Добавить параметры из файла в проект. Реестр Windows не изменяется."/>
+        </WrapPanel>
+        <DataGrid Grid.Row="2" x:Name="RegistryEntries" ItemsSource="{Binding Entries}"
+                  SelectedItem="{Binding SelectedEntry, Mode=TwoWay}"
+                  AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectionUnit="FullRow"
+                  CanUserAddRows="False" CanUserDeleteRows="False" Margin="0,0,0,10" HeadersVisibility="Column">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Ветка" Binding="{Binding Hive}" Width="65"/>
+                <DataGridTextColumn Header="Ключ" Binding="{Binding Key}" Width="*"/>
+                <DataGridTextColumn Header="Параметр" Binding="{Binding NameLabel}" Width="*"/>
+                <DataGridTextColumn Header="Тип" Binding="{Binding Kind}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="{Binding Summary}" Style="{StaticResource Hint}"/>
+                <TextBlock Text="{Binding ImportMessage}" TextWrapping="Wrap" Foreground="#526581" Margin="0,0,0,10">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Style.Triggers>
+                                <Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <StackPanel IsEnabled="{Binding HasSelection}">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,8,0">
+                            <Label Content="Ветка реестра" Target="{Binding ElementName=RegistryHive}" Padding="0"/>
+                            <ComboBox x:Name="RegistryHive" ItemsSource="{Binding Hives}" IsEditable="True" IsTextSearchEnabled="False"
+                                      Text="{Binding SelectedEntry.Hive, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <Label Content="Тип значения" Target="{Binding ElementName=RegistryKind}" Padding="0"/>
+                            <ComboBox x:Name="RegistryKind" ItemsSource="{Binding Kinds}" IsEditable="True" IsTextSearchEnabled="False"
+                                      Text="{Binding SelectedEntry.Kind, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                    </Grid>
+                    <Label Content="Путь ключа внутри выбранной ветки" Target="{Binding ElementName=RegistryKey}" Padding="0"/>
+                    <TextBox x:Name="RegistryKey" Text="{Binding SelectedEntry.Key, UpdateSourceTrigger=PropertyChanged}"/>
+                    <Label Content="Имя параметра (пустое — по умолчанию)" Target="{Binding ElementName=RegistryName}" Padding="0"/>
+                    <TextBox x:Name="RegistryName" Text="{Binding SelectedEntry.Name, UpdateSourceTrigger=PropertyChanged}"/>
+                    <Label Content="Значение" Target="{Binding ElementName=RegistryValue}" Padding="0"/>
+                    <TextBox x:Name="RegistryValue" Text="{Binding SelectedEntry.Value, UpdateSourceTrigger=PropertyChanged}"
+                             AcceptsReturn="True" TextWrapping="Wrap" Height="90" VerticalScrollBarVisibility="Auto"/>
+                    <TextBlock Text="{Binding SelectedEntry.ValueHint}" Style="{StaticResource Hint}"/>
+                    <Label Content="Применять вместе с компонентом" Target="{Binding ElementName=RegistryComponent}" Padding="0"/>
+                    <ComboBox x:Name="RegistryComponent" ItemsSource="{Binding ComponentChoices}"
+                              DisplayMemberPath="Label" SelectedItem="{Binding SelectedComponent, Mode=TwoWay}"/>
+                    <TextBlock Text="Для всех компонентов — общая запись. Если выбран отдельный компонент, установщик должен учитывать его выбор."
+                               Style="{StaticResource Hint}"/>
+                </StackPanel>
+                <TextBlock Text="{Binding ValidationMessage}" Foreground="#B42318" TextWrapping="Wrap"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

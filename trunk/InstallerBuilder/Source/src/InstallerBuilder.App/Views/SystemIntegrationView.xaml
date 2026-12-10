@@ -1,0 +1,104 @@
+<UserControl x:Class="InstallerBuilder.App.Views.SystemIntegrationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="0,0,8,8"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="Margin" Value="0,4,0,10"/>
+            <Setter Property="BorderBrush" Value="#D4DCE8"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="Margin" Value="0,4,0,10"/>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#526581"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+    </UserControl.Resources>
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Настройки применит установщик. Редактирование проекта не регистрирует библиотеки и не меняет ассоциации на этом ПК."
+                       Style="{StaticResource Hint}"/>
+            <TextBlock Text="{Binding Summary}" Style="{StaticResource Hint}"/>
+        </StackPanel>
+        <TabControl x:Name="IntegrationTabs" Padding="10" BorderBrush="#D4DCE8">
+            <TabItem Header="DLL / OCX">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="2*" MinHeight="95"/>
+                        <RowDefinition Height="3*"/>
+                    </Grid.RowDefinitions>
+                    <WrapPanel>
+                        <Button x:Name="AddLibrary" Content="Добавить библиотеку" Command="{Binding AddLibraryCommand}"/>
+                        <Button Content="Удалить" Command="{Binding RemoveLibraryCommand}"/>
+                    </WrapPanel>
+                    <DataGrid x:Name="IntegrationLibraries" Grid.Row="1" ItemsSource="{Binding Libraries}" SelectedItem="{Binding SelectedLibrary}"
+                              AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single" Margin="0,0,0,10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="DLL / OCX в проекте" Binding="{Binding Path}" Width="*" MinWidth="200"/>
+                            <DataGridTextColumn Header="Компонент файла" Binding="{Binding ComponentLabel}" Width="*" MinWidth="160"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <StackPanel IsEnabled="{Binding HasLibrary}">
+                                <Label Content="Путь внутри исходной папки" Target="{Binding ElementName=LibraryPath}" Padding="0"/>
+                                <TextBox x:Name="LibraryPath" Text="{Binding SelectedLibrary.Path, UpdateSourceTrigger=PropertyChanged}"/>
+                                <Button x:Name="BrowseLibrary" Content="Выбрать файл…" Command="{Binding BrowseLibraryCommand}" HorizontalAlignment="Left"/>
+                            </StackPanel>
+                            <TextBlock Text="Укажите саморегистрируемую COM-библиотеку DLL/OCX. Обычным .NET-библиотекам regsvr32 не нужен. Регистрация выполняется только при установке компонента этого файла."
+                                       Style="{StaticResource Hint}"/>
+                            <TextBlock Text="{Binding LibraryValidationMessage}" Foreground="#B42318" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Ассоциации файлов">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="2*" MinHeight="95"/>
+                        <RowDefinition Height="3*"/>
+                    </Grid.RowDefinitions>
+                    <WrapPanel>
+                        <Button x:Name="AddAssociation" Content="Добавить ассоциацию" Command="{Binding AddAssociationCommand}"/>
+                        <Button Content="Удалить" Command="{Binding RemoveAssociationCommand}"/>
+                    </WrapPanel>
+                    <DataGrid x:Name="IntegrationAssociations" Grid.Row="1" ItemsSource="{Binding Associations}" SelectedItem="{Binding SelectedAssociation}"
+                              AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single" Margin="0,0,0,10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Расширение" Binding="{Binding Extension}" Width="110"/>
+                            <DataGridTextColumn Header="Приложение" Binding="{Binding ExecutableRelativePath}" Width="*" MinWidth="200"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <StackPanel IsEnabled="{Binding HasAssociation}">
+                                <Label Content="Расширение, например .myfile" Target="{Binding ElementName=AssociationExtension}" Padding="0"/>
+                                <TextBox x:Name="AssociationExtension" Text="{Binding SelectedAssociation.Extension, UpdateSourceTrigger=PropertyChanged}"/>
+                                <Label Content="Описание типа файла" Target="{Binding ElementName=AssociationDescription}" Padding="0"/>
+                                <TextBox x:Name="AssociationDescription" Text="{Binding SelectedAssociation.Description, UpdateSourceTrigger=PropertyChanged}"/>
+                                <Label Content="EXE внутри исходной папки" Target="{Binding ElementName=AssociationExecutable}" Padding="0"/>
+                                <TextBox x:Name="AssociationExecutable" Text="{Binding SelectedAssociation.ExecutableRelativePath, UpdateSourceTrigger=PropertyChanged}"/>
+                                <Button x:Name="BrowseAssociationExecutable" Content="Выбрать EXE…" Command="{Binding BrowseExecutableCommand}" HorizontalAlignment="Left"/>
+                                <Label Content="Применять вместе с компонентом" Target="{Binding ElementName=AssociationComponent}" Padding="0"/>
+                                <ComboBox x:Name="AssociationComponent" ItemsSource="{Binding ComponentChoices}" DisplayMemberPath="Label"
+                                          SelectedItem="{Binding SelectedComponent, Mode=TwoWay}"/>
+                            </StackPanel>
+                            <TextBlock Text="EXE должен входить в компонент проекта. Для уже используемых расширений Windows может сохранить выбор пользователя; сменить приложение по умолчанию можно в параметрах Windows."
+                                       Style="{StaticResource Hint}"/>
+                            <TextBlock Text="{Binding AssociationValidationMessage}" Foreground="#B42318" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "name": "Командный демопроект",
+    "version": "1.0.0",
+    "publisher": "Наша команда",
+    "website": ""
+  },
+  "sourceDirectory": "C:\\DemoPackage",
+  "components": [
+    { "id": "core", "name": "Основная программа", "required": true, "selectedByDefault": true, "relativePaths": ["app.exe", "config.json"] },
+    { "id": "docs", "name": "Документация", "required": false, "selectedByDefault": true, "relativePaths": ["Docs"] },
+    { "id": "extras", "name": "Материалы", "required": false, "selectedByDefault": false, "relativePaths": ["Assets"] }
+  ],
+  "appearance": {
+    "theme": "System",
+    "accentColor": "#2563EB",
+    "bannerPath": "",
+    "headerImagePath": "",
+    "welcomeText": "Добро пожаловать в мастер установки!",
+    "licenseText": "Демонстрационная лицензия."
+  },
+  "installation": {
+    "defaultDirectory": "%ProgramFiles%\\TeamDemo",
+    "mainFile": "app.exe",
+    "iconPath": "",
+    "desktopShortcut": true,
+    "startMenuShortcut": true,
+    "quickLaunchShortcut": false
+  },
+  "registry": [
+    { "hive": "HKCU", "key": "Software\\TeamDemo", "name": "Version", "kind": "SZ", "value": "1.0.0", "componentId": "core" }
+  ],
+  "environment": [],
+  "registeredLibraries": [],
+  "fileAssociations": []
+}

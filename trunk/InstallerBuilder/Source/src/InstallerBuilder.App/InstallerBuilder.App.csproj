@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../InstallerBuilder.Package/InstallerBuilder.Package.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../../examples/registry-import/*.reg"
+             Link="DemoAssets/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../examples/component-demo/payload/**/*"
+             Link="DemoAssets/Payload/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../examples/full-demo/**/*"
+             Link="DemoAssets/FullDemo/%(RecursiveDir)%(Filename)%(Extension)"
+             ExcludeFromSingleFile="true"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- Исходники мастера копируются рядом с конструктором: движок публикует его
+         self-contained один раз и кэширует, если готовый SetupStub.exe не поставлен. -->
+    <Content Include="../InstallerBuilder.SetupStub/**/*"
+             Exclude="../InstallerBuilder.SetupStub/bin/**;../InstallerBuilder.SetupStub/obj/**"
+             Link="SetupStubSource/InstallerBuilder.SetupStub/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../InstallerBuilder.Package/**/*"
+             Exclude="../InstallerBuilder.Package/bin/**;../InstallerBuilder.Package/obj/**"
+             Link="SetupStubSource/InstallerBuilder.Package/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

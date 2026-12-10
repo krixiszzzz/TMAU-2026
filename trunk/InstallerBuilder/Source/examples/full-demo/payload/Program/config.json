@@ -1,0 +1,7 @@
+{
+  "application": "InstallerBuilder Full Demo",
+  "version": "1.0.0",
+  "language": "ru",
+  "assets": "Assets/Pictures/demo-mark.png",
+  "font": "Fonts/Abel-Regular.ttf"
+}

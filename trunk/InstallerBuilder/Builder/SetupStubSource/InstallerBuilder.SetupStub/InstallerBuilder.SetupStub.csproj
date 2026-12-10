@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>InstallerBuilder.SetupStub</AssemblyName>
+    <RootNamespace>InstallerBuilder.SetupStub</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>InstallerBuilder Setup</Product>
+    <Company>InstallerBuilder</Company>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../InstallerBuilder.Package/InstallerBuilder.Package.csproj" />
+    <InternalsVisibleTo Include="InstallerBuilder.Checks" />
+  </ItemGroup>
+
+</Project>
